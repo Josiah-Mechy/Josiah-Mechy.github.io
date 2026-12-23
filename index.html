@@ -59,7 +59,7 @@ body::before {
   left: 50%;
   transform: translateX(-50%);
   z-index: 100;
-  width: min(92%, 880px);
+  width: min(96%, 1100px);
 }
 nav {
   display: flex;
@@ -82,9 +82,9 @@ nav.scrolled {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(16px, 2.8vw, 34px);
+  gap: clamp(16px, 2vw, 28px);
   list-style: none;
-  flex-wrap: wrap;
+  flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
 }
 .nav-links a {
   display: inline-flex;
@@ -759,7 +759,7 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; }
   nav { padding: 10px 14px; }
   .nav-links { overflow-x: auto; gap: 16px; justify-content: flex-start; scrollbar-width: none; -ms-overflow-style: none; }
   .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a .nav-num { display: none; }
+  .nav-links a .nav-num { display: inline; }
   .hero-bottom { flex-direction: column; gap: 24px; align-items: flex-start; }
   .exp-item { grid-template-columns: 1fr; gap: 8px; }
   .resume-block { flex-direction: column; gap: 24px; align-items: flex-start; }
@@ -776,11 +776,12 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; }
   <ul class="nav-links">
     <li><a href="#intro"><span class="nav-num">01</span>Intro</a></li>
     <li><a href="#about"><span class="nav-num">02</span>About</a></li>
-    <li><a href="#experience"><span class="nav-num">03</span>Experience</a></li>
-    <li><a href="#volunteer"><span class="nav-num">04</span>Volunteer</a></li>
-    <li><a href="#projects"><span class="nav-num">05</span>Projects</a></li>
-    <li><a href="#resume"><span class="nav-num">06</span>Resume</a></li>
-    <li><a href="#contact"><span class="nav-num">07</span>Contact</a></li>
+    <li><a href="#experience"><span class="nav-num">03</span>Work</a></li>
+    <li><a href="#teams"><span class="nav-num">04</span>Teams &amp; Clubs</a></li>
+    <li><a href="#volunteer"><span class="nav-num">05</span>Volunteer</a></li>
+    <li><a href="#projects"><span class="nav-num">06</span>Projects</a></li>
+    <li><a href="#resume"><span class="nav-num">07</span>Resume</a></li>
+    <li><a href="#contact"><span class="nav-num">08</span>Contact</a></li>
   </ul>
 </nav>
 </div>
@@ -855,10 +856,9 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; }
 
 <!-- EXPERIENCE -->
 <section id="experience">
-  <p class="section-label reveal">Work, Projects &amp; Leadership</p>
-  <h2 class="section-title reveal">Experience</h2>
+  <p class="section-label reveal">Capstone, Internships &amp; Lab Leadership</p>
+  <h2 class="section-title reveal">Work Experience</h2>
   <div class="experience-list">
-
     <div class="exp-item">
       <div class="exp-meta">
         <p class="exp-year">August 2026 – Present</p>
@@ -876,26 +876,6 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; }
           <span class="exp-tag">SolidWorks</span>
           <span class="exp-tag">GD&amp;T</span>
           <span class="exp-tag">CNC Machining</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-meta">
-        <p class="exp-year">Fall 2026</p>
-        <p class="exp-org">Rocketry Competition Team</p>
-      </div>
-      <div>
-        <h3 class="exp-title">Rocketry Competition Team — Computational Aerodynamics Engineer</h3>
-        <ul class="exp-bullets">
-          <li>Built full-rocket CFD meshes in ANSYS Fluent to compare deployed and retracted airbrakes at Mach 0.6. Refined the mesh near the airbrakes to a minimum cell size of 0.5 mm.</li>
-          <li>Used Julia scripts on Liberty’s high-performance computing cluster to automate post-processing and compare simulation results.</li>
-        </ul>
-        <div class="exp-tags">
-          <span class="exp-tag">ANSYS Fluent</span>
-          <span class="exp-tag">CFD</span>
-          <span class="exp-tag">Julia</span>
-          <span class="exp-tag">HPC</span>
         </div>
       </div>
     </div>
@@ -923,24 +903,6 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; }
 
     <div class="exp-item">
       <div class="exp-meta">
-        <p class="exp-year">Fall 2026</p>
-        <p class="exp-org">AIAA Chapter</p>
-      </div>
-      <div>
-        <h3 class="exp-title">American Institute of Aeronautics and Astronautics — Founding Secretary</h3>
-        <ul class="exp-bullets">
-          <li>Manage the chapter roster, coordinate meetings with industry professionals and record meeting minutes.</li>
-        </ul>
-        <div class="exp-tags">
-          <span class="exp-tag">Team Administration</span>
-          <span class="exp-tag">Meeting Coordination</span>
-          <span class="exp-tag">Industry Outreach</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-meta">
         <p class="exp-year">2024 – Present</p>
         <p class="exp-org">3D Printing Lab</p>
       </div>
@@ -957,10 +919,57 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; }
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="teams">
+  <p class="section-label reveal">Student Involvement</p>
+  <h2 class="section-title reveal">Competition Teams &amp; Clubs</h2>
+  <div class="experience-list">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-year">2024 – Present</p>
+        <p class="exp-org">Theme Park Engineering</p>
+      </div>
+      <div>
+        <h3 class="exp-title">Theme Park Engineering Competition Team — Senior Design Team Lead and Project Manager</h3>
+        <p class="exp-desc">
+          Led and contributed to the design and integration of safe, manufacturable amusement ride systems by modeling a pendulum ride in SolidWorks, managing roller coaster development and team coordination, and validating structural integrity and rider safety through FEA simulations and MATLAB-based force analysis aligned with ASTM standards.
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag">SolidWorks</span>
+          <span class="exp-tag">ANSYS</span>
+          <span class="exp-tag">MATLAB</span>
+          <span class="exp-tag">ASTM F2291 Documentation</span>
+        </div>
+      </div>
+    </div>
 
     <div class="exp-item">
       <div class="exp-meta">
-        <p class="exp-year">2026</p>
+        <p class="exp-year">Fall 2026</p>
+        <p class="exp-org">Rocketry Competition Team</p>
+      </div>
+      <div>
+        <h3 class="exp-title">Rocketry Competition Team — Computational Aerodynamics Engineer</h3>
+        <ul class="exp-bullets">
+          <li>Built full-rocket CFD meshes in ANSYS Fluent to compare deployed and retracted airbrakes at Mach 0.6. Refined the mesh near the airbrakes to a minimum cell size of 0.5 mm.</li>
+          <li>Used Julia scripts on Liberty’s high-performance computing cluster to automate post-processing and compare simulation results.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">ANSYS Fluent</span>
+          <span class="exp-tag">CFD</span>
+          <span class="exp-tag">Julia</span>
+          <span class="exp-tag">HPC</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-year">Spring 2026 – Summer 2026</p>
         <p class="exp-org">NASA Lunabotics</p>
       </div>
       <div>
@@ -979,19 +988,18 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; }
 
     <div class="exp-item">
       <div class="exp-meta">
-        <p class="exp-year">2024 – Present</p>
-        <p class="exp-org">Theme Park Engineering</p>
+        <p class="exp-year">Fall 2026</p>
+        <p class="exp-org">AIAA Chapter</p>
       </div>
       <div>
-        <h3 class="exp-title">Theme Park Engineering Competition Team — Senior Design Team Lead and Project Manager</h3>
-        <p class="exp-desc">
-          Led and contributed to the design and integration of safe, manufacturable amusement ride systems by modeling a pendulum ride in SolidWorks, managing roller coaster development and team coordination, and validating structural integrity and rider safety through FEA simulations and MATLAB-based force analysis aligned with ASTM standards.
-        </p>
+        <h3 class="exp-title">American Institute of Aeronautics and Astronautics — Founding Secretary</h3>
+        <ul class="exp-bullets">
+          <li>Manage the chapter roster, coordinate meetings with industry professionals and record meeting minutes.</li>
+        </ul>
         <div class="exp-tags">
-          <span class="exp-tag">SolidWorks</span>
-          <span class="exp-tag">ANSYS</span>
-          <span class="exp-tag">MATLAB</span>
-          <span class="exp-tag">ASTM F2291 Documentation</span>
+          <span class="exp-tag">Team Administration</span>
+          <span class="exp-tag">Meeting Coordination</span>
+          <span class="exp-tag">Industry Outreach</span>
         </div>
       </div>
     </div>
@@ -1052,7 +1060,6 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; }
         </div>
       </div>
     </div>
-
   </div>
 </section>
 
